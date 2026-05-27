@@ -198,14 +198,12 @@ a{color:var(--green)}
   <!-- КАРТА -->
   <div class="page" id="page-map">
     <div class="section-title">Карта участков</div>
-    <div class="map-wrap">
-      <div class="map-grid" id="mapGrid"></div>
-      <div class="map-legend">
-        <span><span class="ldot" style="background:#EAF3DE;border:1.5px solid #C0DD97"></span>Свободен</span>
-        <span><span class="ldot" style="background:#C0DD97"></span>Занят</span>
-        <span><span class="ldot" style="background:#3B6D11"></span>Ваш участок</span>
-      </div>
+    <div class="card" style="text-align:center;padding:12px">
+     <img src="map.jpg" style="max-width:100%;border-radius:8px;cursor:zoom-in" 
+       onclick="this.style.maxWidth=this.style.maxWidth==='100%'?'none':'100%'">
+     <div style="font-size:12px;color:#888;margin-top:8px">Нажмите на карту для увеличения</div>
     </div>
+    
   </div>
 
   <!-- СЧЁТ -->
