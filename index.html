@@ -199,9 +199,91 @@ a{color:var(--green)}
   <div class="page" id="page-map">
     <div class="section-title">Карта участков</div>
     <div class="card" style="text-align:center;padding:12px">
-     <img src="map.jpg" style="max-width:100%;border-radius:8px;cursor:zoom-in" 
-       onclick="this.style.maxWidth=this.style.maxWidth==='100%'?'none':'100%'">
-     <div style="font-size:12px;color:#888;margin-top:8px">Нажмите на карту для увеличения</div>
+
+  <div style="overflow:auto;border-radius:8px">
+
+    <!-- НАША SVG КАРТА -->
+    <svg viewBox="0 0 1500 900"
+         style="max-width:100%;background:white;border-radius:8px">
+
+      <!-- Заголовок -->
+      <text x="500" y="60"
+            fill="#1e40af"
+            font-size="28"
+            font-weight="bold">
+        СНТ "ЗЕМЛЯНИЧНАЯ ПОЛЯНА"
+      </text>
+
+      <!-- Контур -->
+      <path
+        d="M60 600 L60 420 L260 450 L620 470 L650 440 L790 450 L790 370 L870 370 L930 300 L1030 120 L1110 220 L1310 320 L1310 640 L60 640 Z"
+        fill="none"
+        stroke="#1e40af"
+        stroke-width="3"
+      />
+
+      <!-- Участок -->
+      <g onclick="showInfo('Участок 1')">
+
+        <rect x="1220"
+              y="520"
+              width="45"
+              height="120"
+              fill="white"
+              stroke="#1e40af"
+              stroke-width="2"
+              style="cursor:pointer" />
+
+        <text x="1242"
+              y="580"
+              text-anchor="middle"
+              fill="#1e40af"
+              font-size="20">
+          1
+        </text>
+
+      </g>
+
+      <!-- Пруд -->
+      <g onclick="showInfo('Центральный пруд')">
+
+        <rect x="960"
+              y="540"
+              width="60"
+              height="80"
+              rx="12"
+              fill="#87CEEB"
+              stroke="#1e40af"
+              stroke-width="2"
+              style="cursor:pointer" />
+
+        <text x="990"
+              y="580"
+              text-anchor="middle"
+              fill="#1e40af"
+              font-size="18">
+          Пруд
+        </text>
+
+      </g>
+
+    </svg>
+
+  </div>
+
+  <div style="font-size:12px;color:#888;margin-top:8px">
+    Нажмите на участок
+  </div>
+
+</div>
+
+<script>
+
+function showInfo(text) {
+  alert(text);
+}
+
+</script>
     </div>
     
   </div>
