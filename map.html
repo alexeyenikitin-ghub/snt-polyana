@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивная карта участков</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .map-container {
+      width: 100%;
+      overflow: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      background: white;
+    }
+
+    .plot {
+      fill: white;
+      stroke: #1e40af;
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 0.2s ease;
+    }
+
+    .plot:hover {
+      fill: #dbeafe;
+    }
+
+    .pond {
+      fill: #87CEEB;
+      stroke: #1e40af;
+      stroke-width: 2;
+      cursor: pointer;
+    }
+
+    .plot-text {
+      fill: #1e40af;
+      font-size: 20px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+
+    .title {
+      fill: #1e40af;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .label {
+      fill: #1e40af;
+      font-size: 24px;
+    }
+
+    #tooltip {
+      position: fixed;
+      background: white;
+      border: 1px solid #1e40af;
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: none;
+      pointer-events: none;
+      z-index: 1000;
+      color: #1e40af;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="map-container">
+    <svg viewBox="0 0 1500 900">
+      <text x="500" y="60" class="title">
+        СНТ "ЗЕМЛЯНИЧНАЯ ПОЛЯНА"
+      </text>
+
+      <path
+        d="M60 600 L60 420 L260 450 L620 470 L650 440 L790 450 L790 370 L870 370 L930 300 L1030 120 L1110 220 L1310 320 L1310 640 L60 640 Z"
+        fill="none"
+        stroke="#1e40af"
+        stroke-width="3"
+      />
+
+      <!-- Участки -->
+      <g onclick="showInfo('Участок 1')">
+        <rect class="plot" x="1220" y="520" width="45" height="120"></rect>
+        <text class="plot-text" x="1242" y="580">1</text>
+      </g>
+
+      <g onclick="showInfo('Участок 2')">
+        <rect class="plot" x="1175" y="520" width="45" height="120"></rect>
+        <text class="plot-text" x="1197" y="580">2</text>
+      </g>
+
+      <g onclick="showInfo('Участок 3')">
+        <rect class="plot" x="1130" y="520" width="45" height="120"></rect>
+        <text class="plot-text" x="1152" y="580">3</text>
+      </g>
+
+      <g onclick="showInfo('Участок 4')">
+        <rect class="plot" x="1085" y="520" width="45" height="120"></rect>
+        <text class="plot-text" x="1107" y="580">4</text>
+      </g>
+
+      <g onclick="showInfo('Участок 5')">
+        <rect class="plot" x="1040" y="520" width="45" height="120"></rect>
+        <text class="plot-text" x="1062" y="580">5</text>
+      </g>
+
+      <!-- Пруд центральный -->
+      <g onclick="showInfo('Центральный пруд')">
+        <rect class="pond" x="960" y="540" width="60" height="80" rx="12"></rect>
+        <text class="plot-text" x="990" y="580">Пруд</text>
+      </g>
+
+      <!-- Пруд верхний -->
+      <g onclick="showInfo('Верхний пруд')">
+        <rect class="pond" x="930" y="350" width="70" height="50" rx="10"></rect>
+        <text class="plot-text" x="965" y="377">Пруд</text>
+      </g>
+
+      <!-- Пруд 23 -->
+      <g onclick="showInfo('Пруд 23')">
+        <rect class="pond" x="1085" y="420" width="45" height="80" rx="10"></rect>
+        <text class="plot-text" x="1107" y="460">Пруд</text>
+      </g>
+
+      <!-- Направления -->
+      <line x1="1420" y1="800" x2="1420" y2="70" stroke="#1e40af" stroke-width="3" />
+      <polygon points="1420,40 1405,70 1435,70" fill="#1e40af" />
+
+      <text x="1450" y="500" font-size="30" fill="#1e40af" transform="rotate(90 1450 500)">
+        АНДРЕЕВСКОЕ
+      </text>
+
+      <line x1="40" y1="850" x2="1450" y2="850" stroke="#1e40af" stroke-width="3" />
+
+      <polygon points="20,850 50,835 50,865" fill="#1e40af" />
+      <polygon points="1470,850 1440,835 1440,865" fill="#1e40af" />
+
+      <text x="80" y="890" class="label">СТЕПАНЬКОВО</text>
+      <text x="1210" y="890" class="label">БУРЦЕВО</text>
+
+      <text x="360" y="740" class="label">ВЪЕЗД №1</text>
+      <text x="730" y="740" class="label">ВЪЕЗД №2 (ЦЕНТР)</text>
+      <text x="1210" y="760" class="label">ВЪЕЗД №3</text>
+    </svg>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <script>
+    const tooltip = document.getElementById('tooltip');
+
+    function showInfo(text) {
+      tooltip.innerHTML = text;
+      tooltip.style.display = 'block';
+    }
+
+    document.addEventListener('mousemove', (e) => {
+      tooltip.style.left = e.clientX + 15 + 'px';
+      tooltip.style.top = e.clientY + 15 + 'px';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('g')) {
+        tooltip.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
